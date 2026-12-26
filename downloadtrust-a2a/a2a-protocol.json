@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "services": {
+    "downloadtrust": {
+      "kind": "one-time",
+      "name": "downloadtrust",
+      "description": "Verify installer provenance, publisher, signature and SHA-256; deliver a JSON report.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["downloadUrl"],
+        "additionalProperties": false,
+        "properties": {
+          "downloadUrl": {
+            "type": "string",
+            "description": "Public HTTP or HTTPS installer URL",
+            "maxLength": 4096
+          },
+          "softwareName": { "type": "string", "maxLength": 160 },
+          "platform": {
+            "type": "string",
+            "enum": ["windows", "android", "macos"]
+          },
+          "version": { "type": "string", "maxLength": 80 },
+          "architecture": { "type": "string", "maxLength": 40 }
+        }
+      },
+      "outputSchema": {
+        "description": "JSON report with reportId, checkedAt, durationMs, overall (verified, anomaly or inconclusive), input, artifact, checks and evidence.",
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "file"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": ["type", "path"]
+      }
+    }
+  }
+}
