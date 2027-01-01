@@ -1,6 +1,13 @@
-# Public repository: opt in only source code and build inputs.
+# Public repository: opt in only source code, build inputs and published blog files.
 *
 !/.gitignore
+!/blogs/
+!/blogs/README.md
+!/blogs/*/
+!/blogs/*/*/
+!/blogs/*/*/README.md
+!/blogs/*/*/images/
+!/blogs/*/*/images/*.webp
 !/downloadtrust-service/
 !/downloadtrust-a2a/
 !/downloadtrust-*/package.json
